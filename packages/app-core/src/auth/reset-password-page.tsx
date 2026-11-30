@@ -1,5 +1,5 @@
-import { type FormEvent, useState } from "react"
-import { Link, useNavigate, useParams } from "react-router-dom"
+import { type FormEvent, useEffect, useState } from "react"
+import { Link, useLocation, useNavigate, useParams } from "react-router-dom"
 import { toast } from "sonner"
 
 import { Button } from "@workspace/ui/components/button"
@@ -21,8 +21,17 @@ import { pb } from "../lib/pocketbase"
  * closed. The new password twice, then back to the login.
  */
 export function ResetPasswordPage() {
-  const { token = "" } = useParams()
+  // The token comes after the # (/reset-password#<token>): the browser does
+  // not send it, so it stays out of the logs of the server and the gateway.
+  // /reset-password/<token> is the link of the emails sent before.
+  const params = useParams()
+  const location = useLocation()
   const navigate = useNavigate()
+  const [token] = useState(() => location.hash.slice(1) || params.token || "")
+  // Off the address bar once read: not in the history, not in a copied link.
+  useEffect(() => {
+    if (location.hash) navigate(location.pathname, { replace: true })
+  }, [location.hash, location.pathname, navigate])
   const [password, setPassword] = useState("")
   const [confirm, setConfirm] = useState("")
   const [error, setError] = useState("")

@@ -13,7 +13,7 @@ import (
 // ResetPasswordPath is the page of the app where the link for a new
 // password leads: PocketBase's own is in the console, which a public
 // deployment keeps closed.
-const ResetPasswordPath = "/reset-password/"
+const ResetPasswordPath = "/reset-password#"
 
 // RegisterEmails gives the frame of the CRM (email.go) to the emails
 // PocketBase sends by itself: the link for a new password, the code to

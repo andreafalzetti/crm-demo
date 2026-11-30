@@ -27,7 +27,7 @@ L'indirizzo dei link è `Meta.AppURL` delle impostazioni di PocketBase.
 
 | Email | Da dove parte | Pezzi |
 | --- | --- | --- |
-| Scegli una nuova password | «Password dimenticata?» (`request-password-reset`) | pulsante alla pagina `/reset-password/:token` |
+| Scegli una nuova password | «Password dimenticata?» (`request-password-reset`) | pulsante alla pagina `/reset-password#<token>` (il codice dopo il `#` non arriva al server né ai log) |
 | Il codice per entrare | PocketBase (`request-otp`), se attivato | codice in grande |
 | Un accesso da un dispositivo nuovo | PocketBase (avviso di accesso) | quando, dispositivo, IP |
 | Conferma il tuo indirizzo | PocketBase, solo per gli account della console | pulsante alla console |
@@ -40,5 +40,5 @@ modulo passano da lì o, se hanno un contenuto loro, da `EmailFrame.HTML`.
 
 La pagina di PocketBase per la nuova password sta nella console (`/_/`), che
 un'installazione pubblica tiene chiusa. Il link delle persone di `users`
-porta quindi a `/reset-password/:token` dell'app (`ResetPasswordPage` di
+porta quindi a `/reset-password#<token>` dell'app (`ResetPasswordPage` di
 `@crm/app-core`), che chiama `confirm-password-reset`.
