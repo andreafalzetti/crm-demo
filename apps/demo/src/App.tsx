@@ -29,7 +29,7 @@ const router = createBrowserRouter([
     errorElement: <RouteErrorPage />,
   },
   {
-    path: "/reset-password/:token",
+    path: "/reset-password/:token?",
     element: <ResetPasswordPage />,
     errorElement: <RouteErrorPage />,
   },

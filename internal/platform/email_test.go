@@ -35,7 +35,7 @@ func TestTheFrameEscapesWhatItIsGiven(t *testing.T) {
 	}
 }
 
-var resetLink = regexp.MustCompile(`href="https://crm\.test/reset-password/([^"]+)"`)
+var resetLink = regexp.MustCompile(`href="https://crm\.test/reset-password#([^"]+)"`)
 
 func TestSystemEmailsTakeTheFrame(t *testing.T) {
 	app, err := tests.NewTestApp(t.TempDir())
